@@ -1744,7 +1744,18 @@
         "text-halo-width": 1
       }
     },
-    {"id": "streets", "type": "line", "source": "TORroads"}
+    {"id": "streets", "type": "line", "source": "TORroads", "line-width": [
+  "interpolate",
+  ["linear"],
+  ["coalesce", ["to-number", ["get", "avg_weekday_daily_volume"]], 0],
+  0, 1.5,
+  500, 2,
+  1000, 3,
+  2000, 4,
+  5000, 6,
+  10000, 8,
+  20000, 10
+]}
   ],
   "id": "osm-liberty"
 }
