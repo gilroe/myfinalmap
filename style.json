@@ -21,7 +21,7 @@
     },
     "TORroads": {
       "type": "geojson",
-      "data": " https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson"
+      "data": "https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson"
     }
   },
   "sprite": "https://maputnik.github.io/osm-liberty/sprites/osm-liberty",
@@ -1747,7 +1747,7 @@
     {"id": "streets", "type": "line", "source": "TORroads", "line-width": [
   "interpolate",
   ["linear"],
-  ["coalesce", ["to-number", ["get", "avg_weekday_daily_volume"]], 0],
+  ["coalesce", ["to-number", ["get", "avg_weekday_daily_vol"]], 0],
   0, 1.5,
   500, 2,
   1000, 3,
