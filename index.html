@@ -19,24 +19,68 @@
   line-height: 1.6;
   z-index: 1;
 }
-.color_box{
+.street_box10{
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border: 1px solid #999;
   margin-right: 6px;
-}</style>
+}
+.street_box8{
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+.street_box6{
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+.street_box4{
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+.street_box3{
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+.street_box2{
+  display: inline-block;
+  width: 2px;
+  height: 2px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+.street_box1{
+  display: inline-block;
+  width: 1px;
+  height: 1px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}
+  </style>
 </head>
 <body>
   <div id="map"></div>
   <div id="legend">
-  <b>Toronto Streets Traffic Volume</b><br>
-  <br><br>
-  <span class="color_box" style="background-color: #ffffcc;"></span> 0-4<br>
-  <span class="color_box" style="background-color: #c2e699",;"></span> 5-14<br>
-  <span class="color_box" style="background-color: #78c679;"></span> 15-24<br>
-  <span class="color_box" style="background-color: #31a354;"></span> 25-34<br>
-  <span class="color_box" style="background-color: #006837;"></span> 35+
+  <b>Toronto Streets Traffic Volume</b>
+  <span class="street_box10" style="background-color: #d73027;"></span> 20,000+<br>
+  <span class="street_box8" style="background-color: #d73027;"></span> 10,000<br>
+  <span class="street_box6" style="background-color: #d73027;"></span> 5,000<br>
+  <span class="street_box4" style="background-color: #d73027;"></span> 2,000<br>
+  <span class="street_box3" style="background-color: #d73027;"></span> 1,000<br>
+  <span class="street_box2" style="background-color: #d73027;"></span> 500<br>
+  <span class="street_box1" style="background-color: #d73027;"></span> 0
 </div>
   <script>
     const map = new maplibregl.Map({
