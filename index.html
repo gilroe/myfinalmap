@@ -5,10 +5,39 @@
   <title>My map</title>
   <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <style> body { margin: 0; } #map { position: absolute; inset: 0; } </style>
+  <style> body { margin: 0; } #map { position: absolute; inset: 0; } 
+  #legend {
+  position: absolute;
+  bottom: 30px;
+  right: 10px;
+  background: white;
+  padding: 12px;
+  border-radius: 5px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  z-index: 1;
+}
+.color_box{
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #999;
+  margin-right: 6px;
+}</style>
 </head>
 <body>
   <div id="map"></div>
+  <div id="legend">
+  <b>Toronto Streets Traffic Volume</b><br>
+  <br><br>
+  <span class="color_box" style="background-color: #ffffcc;"></span> 0-4<br>
+  <span class="color_box" style="background-color: #c2e699",;"></span> 5-14<br>
+  <span class="color_box" style="background-color: #78c679;"></span> 15-24<br>
+  <span class="color_box" style="background-color: #31a354;"></span> 25-34<br>
+  <span class="color_box" style="background-color: #006837;"></span> 35+
+</div>
   <script>
     const map = new maplibregl.Map({
       container: 'map',
