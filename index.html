@@ -100,7 +100,12 @@
     id: 'streets',
     type: 'line',
     source: 'TORroads',
-    paint: {
+    filter: [
+      '>=',
+      ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+      5000
+    ],
+  paint: {
   'line-color': ['step',
   ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
   '#fee8c8',  // 0–499: very light orange
