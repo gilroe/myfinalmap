@@ -101,7 +101,16 @@
     type: 'line',
     source: 'TORroads',
     paint: {
-      'line-color': '#d73027',
+  'line-color': ['step',
+  ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+  '#fee8c8',  // 0–499: very light orange
+  500, '#fdbb84',  // 500–999
+  1000, '#fc8d59', // 1,000–1,999
+  2000, '#ef6548', // 2,000–4,999
+  5000, '#d7301f', // 5,000–9,999
+  1000, '#b30000', // 10,000–19,999
+  20000, '#67000d'  // 20,000+
+],
       'line-opacity': 0.8,
       'line-width': [
         'interpolate',
