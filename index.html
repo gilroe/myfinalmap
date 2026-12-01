@@ -127,7 +127,7 @@
     }
   });
 map.on('zoom', () => {
-  if (map.getZoom() < 10) {
+  if (map.getZoom() < 8) {
     map.setFilter('streets', [
       '>=',
       ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
