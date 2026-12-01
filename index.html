@@ -85,12 +85,39 @@
   <script>
     const map = new maplibregl.Map({
       container: 'map',
-      style: 'style.json',        // the file you downloaded from Maputnik
+      style: 'https://tiles.openfreemap.org/styles/fiord',        // the file you downloaded from Maputnik
       center: [-79.3832, 43.6532],    // longitude, latitude
       zoom: 11
     });
     map.addControl(new maplibregl.NavigationControl());
-    
+  map.on('load', () => {
+  map.addSource('TORroads', {
+    type: 'geojson',
+    data: 'https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson'
+  });
+
+  map.addLayer({
+    id: 'streets',
+    type: 'line',
+    source: 'TORroads',
+    paint: {
+      'line-color': '#d73027',
+      'line-opacity': 0.8,
+      'line-width': [
+        'interpolate',
+        ['linear'],
+        ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+        0, 1,
+        500, 2,
+        1000, 3,
+        2000, 4,
+        5000, 6,
+        10000, 8,
+        20000, 10
+      ]
+    }
+  });
+});
   </script>
 </body>
 </html>
