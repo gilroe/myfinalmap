@@ -126,6 +126,17 @@
       ]
     }
   });
+map.on('zoom', () => {
+  if (map.getZoom() < 13) {
+    map.setFilter('streets', [
+      '>=',
+      ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+      5000
+    ]);
+  } else {
+    map.setFilter('streets', null);
+  }
+});
 });
   </script>
 </body>
