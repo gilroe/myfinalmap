@@ -22,46 +22,32 @@
 .street_box10{
   display: inline-block;
   width: 15px;
-  height: 10px;
+  height: 5px;
   border: 1px solid #999;
   margin-right: 6px;
 }
 .street_box8{
   display: inline-block;
   width: 15px;
-  height: 8px;
+  height: 4px;
   border: 1px solid #999;
   margin-right: 6px;
 }
 .street_box6{
   display: inline-block;
   width: 15px;
-  height: 6px;
+  height: 3px;
   border: 1px solid #999;
   margin-right: 6px;
 }
 .street_box4{
   display: inline-block;
   width: 15px;
-  height: 4px;
-  border: 1px solid #999;
-  margin-right: 6px;
-}
-.street_box3{
-  display: inline-block;
-  width: 15px;
-  height: 3px;
-  border: 1px solid #999;
-  margin-right: 6px;
-}
-.street_box2{
-  display: inline-block;
-  width: 15px;
   height: 2px;
   border: 1px solid #999;
   margin-right: 6px;
 }
-.street_box1{
+.street_box3{
   display: inline-block;
   width: 15px;
   height: 1px;
@@ -78,45 +64,56 @@
   <span class="street_box8" style="background-color: #b30000;"></span> 20,253-34,471<br>
   <span class="street_box6" style="background-color: #d7301f;"></span> 11,421-20,252<br>
   <span class="street_box4" style="background-color: #ef6548;"></span> 4,511-11,420<br>
-  <span class="street_box3" style="background-color: #fee8c8;"></span> 0-4,510<br>
+  <span class="street_box3" style="background-color: #E8D6BE;"></span> 0-4,510<br>
+  <span class="street_box3" style="background-color: #777777;"></span> No Data,<br>
+    
 </div>
   <script>
     const map = new maplibregl.Map({
       container: 'map',
-      style: 'https://tiles.openfreemap.org/styles/fiord',        // the file you downloaded from Maputnik
+      style: 'https://tiles.openfreemap.org/styles/fiord',        // free api basemap, used across our three vizualizations
       center: [-79.3832, 43.6532],    // longitude, latitude
       zoom: 11
     });
     map.addControl(new maplibregl.NavigationControl());
-  map.on('load', () => {
-  map.addSource('TORroads', {
+  map.on('load', () => {    //when the map loads
+  map.addSource('TORroads', {   //adds online GeoJSON source that has road polygons and volume data
     type: 'geojson',
     data: 'https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson'
   });
 
-  map.addLayer({
+  map.addLayer({   //from style.json. Adds the street lines and siplays them on the map
     id: 'streets',
     type: 'line',
     source: 'TORroads',
     filter: [
-      '>=',
-      ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
-      5000
-    ],
+      'any',
+      [
+    '>=',
+    ['to-number', ['get', 'avg_daily_vol']],
+    4511
+  ],
+  ['==', ['get', 'avg_daily_vol'], null]
+],
   paint: {
-  'line-color': ['step',
-  ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
-  '#fee8c8',  // 0–499: very light orange
-  4511, '#ef6548',  // 500–999
-  11421, '#d7301f', // 1,000–1,999
-  20253, '#b30000', // 2,000–4,999
-  34472, '#67000d', // 5,000–9,999
+  'line-color': [                        // sets line color gradient... based on the average daily volume data in GeoJSON
+  'case',
+  ['==', ['get', 'avg_daily_vol'], null],
+  '#777777',
+  ['step',
+    ['to-number', ['get', 'avg_daily_vol']],
+    '#E8D6BE',
+    4511, '#ef6548',
+    11421, '#d7301f',
+    20253, '#b30000',
+    34472, '#67000d'
+  ]
 ],
       'line-opacity': 0.8,
-      'line-width': [
+      'line-width': [        //changes the line width depending on volume data
         'interpolate',
         ['linear'],
-        ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
+        ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],  //coalesce treats null values as 0
         0, 1,
         4511, 2,
         11421, 3,
@@ -127,13 +124,13 @@
   });
 map.on('zoom', () => {
   if (map.getZoom() < 12) {
-    map.setFilter('streets', [
+    map.setFilter('streets', [    //uses the filter set so that when the zoom level is less then 12 then it only shows streets with 4511+ cars
       '>=',
       ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
-      5000
+      4511
     ]);
   } else {
-    map.setFilter('streets', null);
+    map.setFilter('streets', null);  //when zoom is above 12 shows all the streets
   }
 });
 });
