@@ -74,13 +74,11 @@
   <div id="map"></div>
   <div id="legend">
   <b>Toronto Streets Traffic Volume</b><br>
-  <span class="street_box10" style="background-color: #67000d;"></span> 20,000+<br>
-  <span class="street_box8" style="background-color: #b30000;"></span> 10,000<br>
-  <span class="street_box6" style="background-color: #d7301f;"></span> 5,000<br>
-  <span class="street_box4" style="background-color: #ef6548;"></span> 2,000<br>
-  <span class="street_box3" style="background-color: #fc8d59;"></span> 1,000<br>
-  <span class="street_box2" style="background-color: #fdbb84;"></span> 500<br>
-  <span class="street_box1" style="background-color: #fee8c8;"></span> 0
+  <span class="street_box10" style="background-color: #67000d;"></span> 34,472+<br>
+  <span class="street_box8" style="background-color: #b30000;"></span> 20,253-34,471<br>
+  <span class="street_box6" style="background-color: #d7301f;"></span> 11,421-20,252<br>
+  <span class="street_box4" style="background-color: #ef6548;"></span> 4,511-11,420<br>
+  <span class="street_box3" style="background-color: #fee8c8;"></span> 0-4,510<br>
 </div>
   <script>
     const map = new maplibregl.Map({
@@ -109,8 +107,8 @@
   'line-color': ['step',
   ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
   '#fee8c8',  // 0–499: very light orange
-  4511, '#d7301f',  // 500–999
-  11421, '#ef6548', // 1,000–1,999
+  4511, '#ef6548',  // 500–999
+  11421, '#d7301f', // 1,000–1,999
   20253, '#b30000', // 2,000–4,999
   34472, '#67000d', // 5,000–9,999
 ],
