@@ -102,12 +102,12 @@
     source: 'TORroads',
     filter: [
       '>=',
-      ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+      ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
       5000
     ],
   paint: {
   'line-color': ['step',
-  ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+  ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
   '#fee8c8',  // 0–499: very light orange
   4511, '#d7301f',  // 500–999
   11421, '#ef6548', // 1,000–1,999
@@ -118,7 +118,7 @@
       'line-width': [
         'interpolate',
         ['linear'],
-        ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+        ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
         0, 1,
         4511, 2,
         11421, 3,
@@ -131,7 +131,7 @@ map.on('zoom', () => {
   if (map.getZoom() < 12) {
     map.setFilter('streets', [
       '>=',
-      ['coalesce', ['to-number', ['get', 'avg_weekday_daily_vol']], 0],
+      ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
       5000
     ]);
   } else {
