@@ -58,6 +58,10 @@
 </head>
 <body>
   <div id="map"></div>
+  <div 
+  id="controls"><h2 style="margin: 0 0 10px 0;">Toronto Traffic Volume</h2>
+  <button id="highVolumeButton"> Show Roads Above 20,000</button>   
+</div>
   <div id="legend">
   <b>Toronto Streets Traffic Volume</b><br>
   <span class="street_box10" style="background-color: #67000d;"></span> 34,472+<br>
@@ -86,21 +90,12 @@
     id: 'streets',
     type: 'line',
     source: 'TORroads',
-    filter: [
-      'any',
-      [
-    '>=',
-    ['to-number', ['get', 'avg_daily_vol']],
-    4511
-  ],
-  ['==', ['get', 'avg_daily_vol'], null]
-],
-  paint: {
-  'line-color': [                        // sets line color gradient... based on the average daily volume data in GeoJSON
-  'case',
-  ['==', ['get', 'avg_daily_vol'], null],
-  '#777777',
-  ['step',
+    paint: {
+    'line-color': [                        // sets line color gradient... based on the average daily volume data in GeoJSON
+    'case',
+    [ '==', ['get', 'avg_daily_vol'], null],
+    '#777777',
+    ['step',
     ['to-number', ['get', 'avg_daily_vol']],
     '#E8D6BE',
     4511, '#ef6548',
@@ -123,14 +118,16 @@
     }
   });
 map.on('zoom', () => {
-  if (map.getZoom() < 12) {
-    map.setFilter('streets', [    //uses the filter set so that when the zoom level is less then 12 then it only shows streets with 4511+ cars
-      '>=',
-      ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],
-      4511
-    ]);
+var highVolumeOnly = false;  //creates variable for high volume of traffic
+const highVolumeButton = document.getElementById('highVolumeButton'); 
+highVolumeButton.addEventListener('click', () => {  //action when clicked
+  highVolumeOnly = !highVolumeOnly;  //reverses var
+  if (highVolumeOnly) {
+    map.setFilter('streets', ['>=', ['to-number', ['get', 'avg_daily_vol']],20253]); //sets filter for what is displayed
+    highVolumeButton.textContent = 'Show All Roads';  //changes name of button to reverse the filter back when clicked
   } else {
-    map.setFilter('streets', null);  //when zoom is above 12 shows all the streets
+    map.setFilter('streets', null);
+    highVolumeButton.textContent = 'Show Roads Above 20,000';
   }
 });
 });
