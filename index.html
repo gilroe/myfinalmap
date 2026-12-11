@@ -70,7 +70,7 @@
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 ">  
   <h2 style="margin: 0 0 10px 0;">Toronto Traffic Volume</h2>
-  <button id="highVolumeButton"> Show Roads Above 20,253</button>   
+  <button id="highVolumeButton"> Show Roads Above 15,000</button>   
 </div>
   <div id="legend">
   <b>Toronto Streets Traffic Volume</b><br>
@@ -132,11 +132,11 @@ const highVolumeButton = document.getElementById('highVolumeButton');
 highVolumeButton.addEventListener('click', () => {  //action when clicked
   highVolumeOnly = !highVolumeOnly;  //reverses var
   if (highVolumeOnly) {
-    map.setFilter('streets', ['>=', ['to-number', ['get', 'avg_daily_vol']],20253]); //sets filter for what is displayed
+    map.setFilter('streets', ['>=', ['to-number', ['get', 'avg_daily_vol']],15000]); //sets filter for what is displayed
     highVolumeButton.textContent = 'Show All Roads';  //changes name of button to reverse the filter back when clicked
   } else {
     map.setFilter('streets', null);
-    highVolumeButton.textContent = 'Show Roads Above 20,253';
+    highVolumeButton.textContent = 'Show Roads Above 15,000';
   }
 });
 });
