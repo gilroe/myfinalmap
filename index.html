@@ -59,8 +59,18 @@
 <body>
   <div id="map"></div>
   <div 
-  id="controls"><h2 style="margin: 0 0 10px 0;">Toronto Traffic Volume</h2>
-  <button id="highVolumeButton"> Show Roads Above 20,000</button>   
+  id="controls" style="
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 1;
+  background: white;
+  padding: 12px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+">  
+  <h2 style="margin: 0 0 10px 0;">Toronto Traffic Volume</h2>
+  <button id="highVolumeButton"> Show Roads Above 20,253</button>   
 </div>
   <div id="legend">
   <b>Toronto Streets Traffic Volume</b><br>
@@ -117,7 +127,6 @@
       ]
     }
   });
-map.on('zoom', () => {
 var highVolumeOnly = false;  //creates variable for high volume of traffic
 const highVolumeButton = document.getElementById('highVolumeButton'); 
 highVolumeButton.addEventListener('click', () => {  //action when clicked
@@ -127,7 +136,7 @@ highVolumeButton.addEventListener('click', () => {  //action when clicked
     highVolumeButton.textContent = 'Show All Roads';  //changes name of button to reverse the filter back when clicked
   } else {
     map.setFilter('streets', null);
-    highVolumeButton.textContent = 'Show Roads Above 20,000';
+    highVolumeButton.textContent = 'Show Roads Above 20,253';
   }
 });
 });
